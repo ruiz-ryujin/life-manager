@@ -1,0 +1,6 @@
+tools/node_modules/
+research/shots/
+research/mock/*.png
+cc-build.log
+research/refs/
+SPEC.md

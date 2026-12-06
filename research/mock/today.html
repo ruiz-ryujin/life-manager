@@ -1,0 +1,22 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mock: 今日</title><link rel="stylesheet" href="../../css/app.css"></head>
+<body><div id="sprite"></div><div class="app"><main class="main" id="main"></main>
+<nav class="tabbar"><div class="tabbar__inner"><span class="tabbar__pill"></span>
+<button class="tab" aria-current="page"><svg class="i"><use href="#i-house"/></svg>今日</button>
+<button class="tab"><svg class="i"><use href="#i-utensils"/></svg>食事</button>
+<button class="tab"><svg class="i"><use href="#i-scale"/></svg>体重</button>
+<button class="tab"><svg class="i"><use href="#i-calendar-clock"/></svg>締切</button>
+<button class="tab"><svg class="i"><use href="#i-trophy"/></svg>記録</button></div></nav></div>
+<script type="module">
+import { defaultState, ensureDay, toggleTask } from '../../js/core.js';
+import { renderToday } from '../../js/views.js';
+document.getElementById('sprite').innerHTML = await (await fetch('../../assets/icons.svg.txt')).text();
+const s = defaultState();
+const now = new Date(2026, 11, 7, 19, 0);
+for (const [k, kcal, p] of [['2026-12-05', 2050, 110], ['2026-12-06', 1980, 125]]) { ensureDay(s, k).meals.push({ id: k, name: 'x', kcal, protein: p }); }
+s.weights['2026-12-01'] = 64.2; s.weights['2026-12-03'] = 63.9; s.weights['2026-12-05'] = 63.6; s.weights['2026-12-07'] = 63.4;
+const d = ensureDay(s, '2026-12-07'); d.meals.push({ id: 'm', name: 'a', kcal: 1580, protein: 96 });
+toggleTask(s, '2026-12-07', 'class'); toggleTask(s, '2026-12-07', 'gym');
+for (const k of ['2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06']) ensureDay(s,k).tasks.forEach(t=>t.done=Math.random()>.3);
+document.getElementById('main').innerHTML = renderToday(s, '2026-12-07', now);
+</script></body></html>
