@@ -402,7 +402,7 @@ document.addEventListener('visibilitychange', () => {
 screen = routeFromHash();
 render({ enter: true });
 if (loadError) toast(loadError, { error: true });
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js');
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js');
 
 // 検証用フック
 window.__michi = { get state() { return state; }, save, reload: () => { state = load(); render(); }, now };
